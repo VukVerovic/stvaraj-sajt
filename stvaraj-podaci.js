@@ -155,7 +155,7 @@ window.STVARAJ = {
       clanovi: [["Andrej Bantulić", "ETF master, frilenser, programer"]],
       problem: "Simultani prevod za događaje košta do 2.000 EUR po jeziku. Andrej je razgovarao sa 30+ organizatora dok pravi proizvod za prevod u realnom vremenu (Vavilon).",
       pazite: ["Proizvod već postoji: neka prijavi šta je bilo pre vikenda i pokaže šta je novo.", "Najjači solo po uvidu u tržište."] },
-    "pavlovic": { naziv: "Dušan Pavlović", grupa: 7, status: "potvrdjeno",
+    "pavlovic": { naziv: "Bunar", grupa: 7, status: "potvrdjeno",
       kratko: "Procena dubine vode za bušenje bunara iz podataka umesto napamet.",
       clanovi: [
         ["Dušan Pavlović", "lider; data science u Švajcarskoj, prelazi na AI master u Austriji; iz Kragujevca"],
