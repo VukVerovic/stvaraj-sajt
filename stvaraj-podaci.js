@@ -1,6 +1,6 @@
 /* STVARAJ: zajednicki podaci za /stvaraj/mentori i /stvaraj/ziri.
    Kontakti ucesnika (mejl, telefon) namerno NISU ovde: stranice su na javnom linku.
-   status: "potvrdjeno" ili "ceka" (ceka potvrdu dolaska). */
+   status: "potvrdjeno", "ceka" (ceka potvrdu dolaska) ili "nije-dosao" (nije dosao na hakaton). */
 window.STVARAJ = {
   azurirano: "24. novembar 2026",
   dokument: "https://docs.google.com/document/d/1_i7nGyfqfZ10WY12mPibYMHXcUH_lQ86Mpka-HLcEWw",
@@ -105,7 +105,7 @@ window.STVARAJ = {
         ["Lazar Đukić", "ETF master; Seeze AI"]],
       problem: "Premalo je zvaničnih materijala za pripremu prijemnog ispita, pa novac ide na privatne časove koji ne rešavaju problem.",
       pazite: ["Problem je opisan u dve rečenice, B2C je i sezonski, a konkurencija su pripreme i tutori. Neka do podneva istraže ko plaća (maturanti, roditelji, škole), a ako mogu, neka pozovu nekog ko se sprema za prijemni.", "Jak tehnički tim, MVP im neće biti problem."] },
-    "c00kies": { naziv: "C00kies", grupa: 3, status: "potvrdjeno",
+    "c00kies": { naziv: "C00kies", grupa: 3, status: "nije-dosao",
       kratko: "Brže zaustavljanje već poznatog štetnog sadržaja na malim platformama.",
       clanovi: [
         ["Aleksandar Veljković", "lider; ETF, 2. godina"],
@@ -163,7 +163,7 @@ window.STVARAJ = {
         ["Uroš Marković", "PMF Kragujevac, softversko inženjerstvo; full-stack (C#/.NET, Angular, React), praksa u Inovatec-u, AI i LLM API-ji"]],
       problem: "Očeva firma za bušenje bunara pogađa dubinu vode po starim papirnim beleškama i rašljama. Promašaj košta oko 3.000 EUR po bunaru.",
       pazite: ["Dobar B2B problem iznutra, sa brojem. Pitajte koje podatke stvarno imaju (beleške, geološke karte) i šta MVP za vikend može da dokaže.", "Prijavio se sam, pa doveo dvojicu programera sa PMF-a Kragujevac. Ideja je njegova: neka on vodi problem, a oni grade."] },
-    "trajkovic": { naziv: "Dušan Trajković", solo: true, grupa: 4, status: "potvrdjeno",
+    "trajkovic": { naziv: "Dušan Trajković", solo: true, grupa: 4, status: "nije-dosao",
       kratko: "Prodajni razgovori sa svih kanala na jednom mestu, bez ručnog CRM-a.",
       clanovi: [["Dušan Trajković", "VIŠER; prodaja i proizvod; osnivač Telebux-a"]],
       problem: "Prodajni razgovori su razbacani po mejlu, LinkedIn-u i Telegramu, a ručno vođenje CRM-a pojede pola dana prodavca.",

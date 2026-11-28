@@ -108,7 +108,7 @@
   <section class="sek" id="pitch">
     <div class="wrap">
       <h2>Predaja i pitch</h2>
-      <p class="pod">Imamo 16 timova i pojedinaca i svi pitchuju. Najviše pomažeš pre predaje u 16h: da li tim jasno zna problem i da li demo ili video radi.</p>
+      <p class="pod">Imamo 14 timova i pojedinaca i svi pitchuju. Najviše pomažeš pre predaje u 16h: da li tim jasno zna problem i da li demo ili video radi.</p>
       <div class="mreza">
         <div class="kartica">
           <h3>Tvoj feedback</h3>
@@ -245,7 +245,7 @@
     var t = S.timovi[id];
     var k = el("article","tim");
     var bedzevi = (t.solo?'<span class="bedz solo">solo</span> ':'')+
-      (t.status==="potvrdjeno"?'<span class="bedz ok">potvrdili</span>':'<span class="bedz ceka">čeka potvrdu</span>');
+      (t.status==="potvrdjeno"?'<span class="bedz ok">potvrdili</span>':t.status==="nije-dosao"?'<span class="bedz ceka">nije došao</span>':'<span class="bedz ceka">čeka potvrdu</span>');
     var clanovi = t.clanovi.map(function(c){ return '<p class="clan"><b>'+esc(c[0])+'</b>, '+esc(c[1])+'</p>'; }).join("");
     k.innerHTML = '<div class="tim-glava"><h4>'+esc(t.naziv)+'</h4><div>'+bedzevi+'</div></div>'+
       '<p class="kratko">'+esc(t.kratko)+'</p>'+

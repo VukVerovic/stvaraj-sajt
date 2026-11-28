@@ -63,7 +63,7 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
   <div class="wrap hero">
     <span class="oznaka">Samo za žiri</span>
     <h1>Hvala što si u žiriju STVARAJ-a.</h1>
-    <p class="uvod">Za vikend je 16 timova i pojedinaca išlo od problema do MVP-ja. Svi pitchuju pred vama u nedelju. Ovde su format, kriterijumi i lista za ocenjivanje koju možeš da koristiš na telefonu.</p>
+    <p class="uvod">Za vikend je 14 timova i pojedinaca išlo od problema do MVP-ja. Svi pitchuju pred vama u nedelju. Ovde su format, kriterijumi i lista za ocenjivanje koju možeš da koristiš na telefonu.</p>
     <div class="cinjenice">
       <span><b>Nedelja, 29. novembar</b></span>
       <span><b>CDT Hub</b>, Kneza Miloša 12, 6. sprat</span>
@@ -74,14 +74,14 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
   <section class="sek" id="format">
     <div class="wrap">
       <h2>Format finala</h2>
-      <p class="pod">Pitchuje svih 16 timova i pojedinaca, po 7 minuta. Kad stigneš, sve je spremno: ti samo slušaš i ocenjuješ na ovoj stranici.</p>
+      <p class="pod">Pitchuje svih 14 timova i pojedinaca, po 7 minuta. Kad stigneš, sve je spremno: ti samo slušaš i ocenjuješ na ovoj stranici.</p>
       <div class="mreza">
         <div class="kartica">
           <h3>Tok večeri</h3>
           <ul class="lista">
             <li><b>16:30</b> dolazak i kratak brifing</li>
-            <li><b>17:30</b> pitch svih 16 timova i pojedinaca, oko 2 sata</li>
-            <li><b>oko 19:30</b> veće žirija</li>
+            <li><b>17:30</b> pitch svih 14 timova i pojedinaca, oko 1 sat i 40 minuta</li>
+            <li><b>oko 19:15</b> veće žirija</li>
             <li><b>posle veća</b> dodela nagrada</li>
           </ul>
         </div>
@@ -187,7 +187,7 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
   }
 
   // lista timova (abecedno)
-  var ids = Object.keys(S.timovi).sort(function(a,b){ return S.timovi[a].naziv.localeCompare(S.timovi[b].naziv,"sr"); });
+  var ids = Object.keys(S.timovi).filter(function(id){ return S.timovi[id].status !== "nije-dosao"; }).sort(function(a,b){ return S.timovi[a].naziv.localeCompare(S.timovi[b].naziv,"sr"); });
   var lista = document.getElementById("lista"), zbirEl = {}, kartice = {};
 
   function osveziZbir(id){
