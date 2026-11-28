@@ -310,7 +310,8 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
     if(S.ziri.indexOf(ime)<0){ var o=document.createElement("option"); o.value=ime; o.textContent=ime; sel.appendChild(o); }   // probni nalog: ime stize sa servera
     stanje.ime = ime; sel.value = ime; sel.disabled = true;
     var pozdrav = document.querySelector(".hero h1");
-    if(pozdrav) pozdrav.textContent = "Hvala, "+ime.split(" ")[0]+", što si u žiriju STVARAJ-a.";
+    var vok = {"Igor":"Igore","Jovan":"Jovane","Bojan":"Bojane"}; var prvo = ime.split(" ")[0];
+    if(pozdrav) pozdrav.textContent = "Hvala, "+(vok[prvo]||prvo)+", što si u žiriju STVARAJ-a.";
     sacuvajLokalno();
   }
   if(licno) licniRezim(licno);
