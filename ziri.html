@@ -158,8 +158,15 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
   function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 
+  // licni link: /stvaraj/ziri?z=ime-prezime (npr. zorana-brankovic)
+  function slug(t){ return String(t).toLowerCase().replace(/đ/g,"dj").replace(/[čć]/g,"c").replace(/š/g,"s").replace(/ž/g,"z").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
+  var zParam = ""; try{ zParam = new URLSearchParams(location.search).get("z")||""; }catch(e){}
+  var licno = S.ziri.filter(function(i){ return slug(i)===slug(zParam); })[0] || "";
+  if(licno) KLJUC = KLJUC+"-"+slug(licno);
+
   var stanje = { ime:"", ocene:{} };
   try{ var s = JSON.parse(localStorage.getItem(KLJUC)||"null"); if(s && s.ocene) stanje = s; }catch(e){}
+  if(licno) stanje.ime = licno;
   function sacuvaj(){ try{ localStorage.setItem(KLJUC, JSON.stringify(stanje)); }catch(e){} }
 
   function tost(t){ var x=el("div","tost",esc(t)); document.body.appendChild(x); setTimeout(function(){x.remove();},2200); }
@@ -178,6 +185,12 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
   S.ziri.forEach(function(i){ var o=document.createElement("option"); o.value=i; o.textContent=i; sel.appendChild(o); });
   sel.value = stanje.ime || "";
   sel.addEventListener("change",function(){ stanje.ime = sel.value; sacuvaj(); });
+  if(licno){
+    sel.disabled = true;
+    var pozdrav = document.querySelector(".hero h1");
+    if(pozdrav) pozdrav.textContent = "Hvala, "+licno.split(" ")[0]+", što si u žiriju STVARAJ-a.";
+    sacuvaj();
+  }
 
   function zbir(id){
     var o = (stanje.ocene[id]||{}).s || {}, uk=0, n=0;
