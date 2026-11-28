@@ -199,7 +199,10 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
   }
 
   // lista timova (abecedno)
-  var ids = Object.keys(S.timovi).filter(function(id){ return S.timovi[id].status !== "nije-dosao"; }).sort(function(a,b){ return S.timovi[a].naziv.localeCompare(S.timovi[b].naziv,"sr"); });
+  // redni brojevi: redom kroz mentorske grupe (1 Disruptor ... 16 Borojević); ko nije došao ispada, brojevi ostaju
+  var BR = {}, sviRedom = [];
+  S.grupe.forEach(function(g){ g.timovi.forEach(function(id){ sviRedom.push(id); BR[id] = sviRedom.length; }); });
+  var ids = sviRedom.filter(function(id){ return S.timovi[id] && S.timovi[id].status !== "nije-dosao"; });
   var lista = document.getElementById("lista"), zbirEl = {}, kartice = {};
 
   function osveziZbir(id){
@@ -212,7 +215,7 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
     var t = S.timovi[id];
     var d = el("details","oc-tim"); d.dataset.id=id;
     var sum = el("summary");
-    sum.innerHTML = '<h3>'+esc(t.naziv)+(t.solo?' <span class="bedz solo" style="vertical-align:3px">solo</span>':'')+'</h3><p>'+esc(t.kratko)+'</p>';
+    sum.innerHTML = '<h3><span style="color:var(--pink)">'+BR[id]+'.</span> '+esc(t.naziv)+(t.solo?' <span class="bedz solo" style="vertical-align:3px">solo</span>':'')+'</h3><p>'+esc(t.kratko)+'</p>';
     var z = el("div","zbir"); sum.appendChild(z); zbirEl[id]=z;
     d.appendChild(sum);
     var telo = el("div","oc-telo");
@@ -270,7 +273,7 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
     if(!r.length){ box.innerHTML = '<p class="prazno">Još nema ocena.</p>'; return; }
     var h = '<table class="rang"><thead><tr><th>#</th><th>Tim</th><th class="uk">Zbir</th></tr></thead><tbody>';
     r.forEach(function(id,i){ var z=zbir(id);
-      h += '<tr><td class="br">'+(i+1)+'</td><td>'+esc(S.timovi[id].naziv)+(z.pun?'':' <span style="color:var(--tekst-3);font-size:13px">(nepotpuno)</span>')+'</td><td class="uk">'+z.uk+'</td></tr>'; });
+      h += '<tr><td class="br">'+(i+1)+'</td><td>'+BR[id]+'. '+esc(S.timovi[id].naziv)+(z.pun?'':' <span style="color:var(--tekst-3);font-size:13px">(nepotpuno)</span>')+'</td><td class="uk">'+z.uk+'</td></tr>'; });
     box.innerHTML = h+'</tbody></table>';
   }
   crtajRang();
@@ -280,7 +283,7 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
     if(!r.length){ tost("Još nema ocena za kopiranje."); return; }
     var linije = ["STVARAJ, ocene: "+(stanje.ime||"(ime nije izabrano)"), ""];
     r.forEach(function(id,i){ var o=stanje.ocene[id], z=zbir(id);
-      linije.push((i+1)+". "+S.timovi[id].naziv+": "+z.uk+(z.pun?"":" (nepotpuno)"));
+      linije.push((i+1)+". "+S.timovi[id].naziv+" (#"+BR[id]+"): "+z.uk+(z.pun?"":" (nepotpuno)"));
       linije.push("   "+K.map(function(k){ return k.naziv+" "+(o.s[k.id]||"-"); }).join(", "));
       if(o.b) linije.push("   Beleška: "+o.b.replace(/\s+/g," ").trim());
     });
