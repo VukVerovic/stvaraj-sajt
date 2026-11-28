@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STVARAJ · Rezultati žirija</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..800&family=Ubuntu:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/stvaraj-interno.css">
+<style>
+.stanje{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:18px;color:var(--tekst-2);font-size:15px}
+.tacka{display:inline-flex;align-items:center;gap:7px}
+.tacka::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--zelena)}
+.tacka.greska::before{background:var(--narandza)}
+.tabela-omot{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--ploca-ivica);border-radius:18px;background:var(--ploca)}
+table.rez{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:720px}
+.rez th,.rez td{padding:12px 10px;border-top:1px solid var(--ploca-ivica);text-align:right;white-space:nowrap}
+.rez thead th{border-top:0;font:700 11.5px/1.2 var(--f-tekst);letter-spacing:.06em;text-transform:uppercase;color:var(--tekst-3);vertical-align:bottom}
+.rez th.naziv,.rez td.naziv{text-align:left;white-space:normal;min-width:180px}
+.rez td.mesto{text-align:left;font:800 18px/1 var(--f-naslov);font-stretch:125%;color:var(--pink);width:44px}
+.rez th.mesto{text-align:left}
+.rez td.naziv small{color:var(--tekst-3);font-size:13px;margin-right:6px}
+.rez td.prosek{font:800 20px/1 var(--f-naslov);font-stretch:125%}
+.rez td.nema{color:var(--tekst-3)}
+.rez td.pola{color:var(--zuta-tekst)}
+.rez tr.bez td.naziv{color:var(--tekst-2)}
+.leg{margin-top:12px;color:var(--tekst-3);font-size:14px}
+.clanovi li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 0;border-top:1px solid var(--ploca-ivica)}
+.clanovi li:first-child{border-top:0}
+.clanovi b{font-weight:500;min-width:170px}
+.clanovi span{color:var(--tekst-2);font-size:15px}
+.clanovi .malo{margin-left:auto;min-height:36px;padding:8px 14px;font-size:14px}
+.bedz.nije{background:#1A1A1E;color:var(--tekst-2)}
+.beleske h3{font-size:17px;margin:22px 0 6px}
+.beleske h3:first-child{margin-top:0}
+.beleske h3 small{color:var(--pink);margin-right:6px}
+.beleske p{color:var(--tekst-2);margin-top:6px;white-space:pre-wrap}
+.beleske p b{color:#fff;font-weight:500}
+.prazno{color:var(--tekst-3)}
+</style>
+</head>
+<body>
+<header class="traka">
+  <div class="wrap">
+    <a class="znak" href="#vrh">STVARAJ <span>rezultati</span></a>
+    <nav aria-label="Sekcije">
+      <a href="#rang">Rang lista</a>
+      <a href="#ziri">Žiri</a>
+      <a href="#beleske">Beleške</a>
+    </nav>
+  </div>
+</header>
+
+<main id="vrh">
+  <div class="wrap hero">
+    <span class="oznaka">Samo za organizatore</span>
+    <h1>Ocene žirija, uživo.</h1>
+    <p class="uvod">Sve što članovi žirija unesu na svojim linkovima. Osvežava se na 15 sekundi.</p>
+    <div class="stanje"><span class="tacka" id="veza">Učitavam...</span><span id="vreme"></span></div>
+  </div>
+
+  <section class="sek" id="rang">
+    <div class="wrap">
+      <h2>Rang lista</h2>
+      <p class="pod">Zbir svakog člana žirija je od 0 do 100 (težina puta ocena kroz 5). Prosek je po članovima koji su ocenili tim. Kod jednakog proseka prednost ima viši prosek za demo, pa za problem.</p>
+      <div class="tabela-omot"><table class="rez" id="tabela"></table></div>
+      <p class="leg">* nepotpuno: član žirija nije ocenio sve kriterijume za taj tim.</p>
+    </div>
+  </section>
+
+  <section class="sek" id="ziri">
+    <div class="wrap">
+      <h2>Žiri</h2>
+      <p class="pod">Ko je zaključao ocene, a ko nije. Posle zaključavanja član žirija više ne može da menja ocene; ovde možeš da ga otključaš.</p>
+      <div class="kartica"><ul class="clanovi" id="clanovi"></ul></div>
+      <div id="probe"></div>
+    </div>
+  </section>
+
+  <section class="sek" id="beleske">
+    <div class="wrap">
+      <h2>Beleške po timu</h2>
+      <div class="beleske" id="beleske-lista"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="podnozje">
+  <div class="wrap">
+    <p>SEE UP i Project 011 · STVARAJ, Build Session #01</p>
+  </div>
+</footer>
+
+<script src="/stvaraj-podaci.js"></script>
+<script>
+(function(){
+  var S = window.STVARAJ, K = S.kriterijumi;
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function $(id){ return document.getElementById(id); }
+
+  var admin = ""; try{ admin = new URLSearchParams(location.search).get("admin")||""; }catch(e){}
+  var API = "/api/rezultati?admin="+encodeURIComponent(admin);
+
+  // isti redosled i redni brojevi kao na stranici za žiri: redom kroz mentorske grupe, bez timova koji nisu došli
+  var BR = {}, sviRedom = [];
+  S.grupe.forEach(function(g){ g.timovi.forEach(function(id){ sviRedom.push(id); BR[id] = sviRedom.length; }); });
+  var ids = sviRedom.filter(function(id){ return S.timovi[id] && S.timovi[id].status !== "nije-dosao"; });
+
+  // isto računanje kao u ziri.html: težina * ocena / 5
+  function zbir(o){
+    var s = (o||{}).s || {}, uk = 0, n = 0;
+    K.forEach(function(k){ if(s[k.id]){ uk += k.tezina*s[k.id]/5; n++; } });
+    return { uk: Math.round(uk*10)/10, n:n, pun: n===K.length };
+  }
+  function prosek(niz){ return niz.length ? niz.reduce(function(a,b){ return a+b; },0)/niz.length : 0; }
+  function jedna(x){ return (Math.round(x*10)/10).toLocaleString("sr-Latn-RS",{ minimumFractionDigits:1, maximumFractionDigits:1 }); }
+  function sat(iso){ if(!iso) return ""; var d = new Date(iso); return isNaN(d) ? "" : d.toLocaleTimeString("sr-Latn-RS",{ hour:"2-digit", minute:"2-digit" }); }
+  function kratkoIme(ime){ var d = ime.split(" "); return d.length>1 ? d[0]+" "+d[d.length-1].charAt(0)+"." : ime; }
+
+  function crtaj(podaci){
+    var pravi = podaci.ziri.filter(function(z){ return S.ziri.indexOf(z.ime)>=0; });
+    var probe = podaci.ziri.filter(function(z){ return S.ziri.indexOf(z.ime)<0; });
+
+    // rang lista
+    var redovi = ids.map(function(id){
+      var po = pravi.map(function(z){ return zbir(z.ocene[id]); });
+      var ocenili = pravi.filter(function(z,i){ return po[i].n; });
+      return { id:id, po:po, n:ocenili.length,
+        prosek: prosek(po.filter(function(z){ return z.n; }).map(function(z){ return z.uk; })),
+        demo: prosek(ocenili.map(function(z){ return ((z.ocene[id].s||{}).demo)||0; })),
+        problem: prosek(ocenili.map(function(z){ return ((z.ocene[id].s||{}).problem)||0; })) };
+    });
+    redovi.sort(function(a,b){
+      if(!a.n !== !b.n) return a.n ? -1 : 1;               // neocenjeni na dno
+      if(!a.n) return BR[a.id]-BR[b.id];
+      return (b.prosek-a.prosek) || (b.demo-a.demo) || (b.problem-a.problem) || (BR[a.id]-BR[b.id]);
+    });
+    var h = '<thead><tr><th class="mesto">#</th><th class="naziv">Tim</th>'+
+      pravi.map(function(z){ return '<th title="'+esc(z.ime)+'">'+esc(kratkoIme(z.ime))+'</th>'; }).join("")+
+      '<th>Prosek</th><th>Ocenilo</th></tr></thead><tbody>';
+    var mesto = 0;
+    redovi.forEach(function(r){
+      if(r.n) mesto++;
+      h += '<tr'+(r.n?'':' class="bez"')+'><td class="mesto">'+(r.n?mesto:'')+'</td><td class="naziv"><small>'+BR[r.id]+'.</small>'+esc(S.timovi[r.id].naziv)+'</td>'+
+        r.po.map(function(z){ return z.n ? '<td'+(z.pun?'':' class="pola"')+'>'+jedna(z.uk)+(z.pun?'':'*')+'</td>' : '<td class="nema">&ndash;</td>'; }).join("")+
+        '<td class="prosek">'+(r.n?jedna(r.prosek):'<span class="prazno">&ndash;</span>')+'</td><td>'+r.n+' / '+pravi.length+'</td></tr>';
+    });
+    $("tabela").innerHTML = h+'</tbody>';
+
+    // ko je zaključao
+    function ocenjeno(z){ return ids.filter(function(id){ return zbir(z.ocene[id]).n; }).length; }
+    $("clanovi").innerHTML = pravi.map(function(z){
+      return '<li><b>'+esc(z.ime)+'</b>'+
+        (z.zakljucano ? '<span class="bedz ok">Zaključano</span>' : '<span class="bedz nije">Nije zaključano</span>')+
+        '<span>ocenjeno '+ocenjeno(z)+' od '+ids.length+'</span>'+
+        (z.azurirano ? '<span>poslednja izmena u '+sat(z.azurirano)+'</span>' : '<span class="prazno">još ništa nije uneto</span>')+
+        (z.zakljucano ? '<button type="button" class="btn sek-btn malo" data-akcija="otkljucaj" data-ime="'+esc(z.ime)+'">Otključaj</button>' : '')+'</li>';
+    }).join("") || '<li class="prazno">Nema članova žirija u JURY_KEYS.</li>';
+
+    // probni nalozi (ključevi čije ime nije na listi žirija) ne ulaze u rang listu
+    $("probe").innerHTML = probe.length ? '<p class="pod" style="margin:22px 0 10px">Probni nalozi, ne ulaze u rang listu:</p><div class="kartica"><ul class="clanovi">'+
+      probe.map(function(z){
+        return '<li><b>'+esc(z.ime)+'</b><span>ocenjeno '+ocenjeno(z)+' od '+ids.length+(z.zakljucano?', zaključano':'')+'</span>'+
+          (z.azurirano ? '<span>poslednja izmena u '+sat(z.azurirano)+'</span><button type="button" class="btn sek-btn malo" data-akcija="obrisi" data-ime="'+esc(z.ime)+'">Obriši probne ocene</button>' : '<span class="prazno">prazno</span>')+'</li>';
+      }).join("")+'</ul></div>' : '';
+
+    // beleške
+    var b = "";
+    ids.forEach(function(id){
+      var red = pravi.filter(function(z){ return (z.ocene[id]||{}).b; });
+      if(!red.length) return;
+      b += '<h3><small>'+BR[id]+'.</small>'+esc(S.timovi[id].naziv)+'</h3>'+
+        red.map(function(z){ return '<p><b>'+esc(z.ime)+':</b> '+esc(z.ocene[id].b)+'</p>'; }).join("");
+    });
+    $("beleske-lista").innerHTML = b || '<p class="prazno">Još nema beleški.</p>';
+  }
+
+  var veza = $("veza"), vreme = $("vreme"), tajmer = null;
+  function stanjeVeze(tekst, greska){ veza.textContent = tekst; veza.className = "tacka"+(greska?" greska":""); }
+  function ucitaj(){
+    clearTimeout(tajmer);
+    if(!admin){ stanjeVeze("Link nije ispravan: nedostaje ključ.", true); return; }
+    fetch(API, { cache:"no-store" })
+      .then(function(r){ return r.json().then(function(d){ return { st:r.status, d:d }; }); })
+      .then(function(x){
+        if(x.st===403){ stanjeVeze("Link nije ispravan.", true); return; }   // pogrešan ključ: ne pokušavaj ponovo
+        if(x.st!==200) throw new Error((x.d && x.d.greska) || ("status "+x.st));
+        crtaj(x.d);
+        stanjeVeze("Povezano"); vreme.textContent = "Osveženo u "+new Date().toLocaleTimeString("sr-Latn-RS");
+        tajmer = setTimeout(ucitaj, 15000);
+      })
+      .catch(function(e){
+        stanjeVeze("Nema odgovora servera, pokušavam ponovo. "+(e && e.message ? "("+e.message+")" : ""), true);
+        tajmer = setTimeout(ucitaj, 15000);
+      });
+  }
+  document.addEventListener("click",function(e){
+    var d = e.target.closest("button[data-akcija]"); if(!d) return;
+    var ime = d.dataset.ime, akcija = d.dataset.akcija;
+    var pitanje = akcija==="otkljucaj" ? "Otključati ocene: "+ime+"? Ocene ostaju, a član žirija ponovo može da ih menja." : "Obrisati probne ocene: "+ime+"?";
+    if(!confirm(pitanje)) return;
+    d.disabled = true;
+    fetch(API, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ akcija:akcija, ime:ime }) })
+      .then(function(r){ if(!r.ok) throw new Error("status "+r.status); ucitaj(); })
+      .catch(function(){ d.disabled = false; alert("Nije uspelo. Pokušaj ponovo."); });
+  });
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") ucitaj(); });
+  ucitaj();
+})();
+</script>
+</body>
+</html>

@@ -28,6 +28,10 @@
     {
       "source": "/stvaraj/ucesnici",
       "destination": "/ucesnici.html"
+    },
+    {
+      "source": "/stvaraj/rezultati",
+      "destination": "/rezultati.html"
     }
   ]
 }

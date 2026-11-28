@@ -78,6 +78,13 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
 .wiz-kraj .btn{width:100%;margin-top:10px}
 .zakljucano{display:inline-block;background:var(--violet);color:#fff;font:700 12px/1 var(--f-tekst);letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:30px}
 .tost{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#000;font:500 15px/1.3 var(--f-tekst);padding:12px 18px;border-radius:30px;z-index:40}
+/* 28. 11.: indikator čuvanja na serveru (samo uz tajni ključ u linku) */
+.sync{display:inline-flex;align-items:center;gap:7px;font:500 13px/1.25 var(--f-tekst);color:var(--tekst-2)}
+.sync::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
+.sync.sacuvano{color:var(--zelena)}
+.sync.greska,.sync.lokalno{color:var(--narandza)}
+.wiz-traka .sync{min-width:0;font-size:12.5px}
+.wiz-traka > span:first-of-type{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -151,7 +158,7 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
   <section class="sek" id="ocenjivanje">
     <div class="wrap">
       <h2>Ocenjivanje</h2>
-      <p class="pod">Ocene se čuvaju samo na ovom uređaju. Na kraju u „Mojoj rang listi" možeš da kopiraš svoje rezultate i pošalješ ih organizatoru.</p>
+      <p class="pod" id="oc-pod">Ocene se čuvaju samo na ovom uređaju. Na kraju u „Mojoj rang listi" možeš da kopiraš svoje rezultate i pošalješ ih organizatoru.</p>
       <div class="ime-izbor">
         <label for="ime">Ocenjuje:</label>
         <select id="ime"><option value="">Izaberi svoje ime</option></select>
@@ -159,6 +166,7 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
       <div class="start">
         <button class="btn" type="button" id="start">Započni ocenjivanje</button>
         <p id="start-info">Tim po tim: prevuci levo i desno, ili koristi dugmad.</p>
+        <span class="sync" data-sync role="status" hidden></span>
       </div>
       <div class="cipovi" id="filter" role="group" aria-label="Prikaz">
         <button class="cip" type="button" data-f="sve" aria-pressed="true">Svi timovi</button>
@@ -197,18 +205,92 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
   function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 
-  // licni link: /stvaraj/ziri?z=ime-prezime (npr. zorana-brankovic)
+  // licni link: /stvaraj/ziri?z=ime-prezime (npr. zorana-brankovic): ocene ostaju samo na ovom uredjaju, kao do sada.
+  // tajni licni link: /stvaraj/ziri?z=ime-prezime-xxxxxx: ocene se cuvaju i na serveru (/api/ocene). Kljucevi su u Vercel env, ne u repou.
   function slug(t){ return String(t).toLowerCase().replace(/đ/g,"dj").replace(/[čć]/g,"c").replace(/š/g,"s").replace(/ž/g,"z").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
-  var zParam = ""; try{ zParam = new URLSearchParams(location.search).get("z")||""; }catch(e){}
+  var zParam = ""; try{ zParam = (new URLSearchParams(location.search).get("z")||"").trim(); }catch(e){}
   var licno = S.ziri.filter(function(i){ return slug(i)===slug(zParam); })[0] || "";
-  if(licno) KLJUC = KLJUC+"-"+slug(licno);
+  var tajni = "";
+  if(!licno && /^[a-z0-9]+(-[a-z0-9]+)*-[a-z0-9]{6}$/.test(zParam.toLowerCase())){
+    tajni = zParam.toLowerCase();
+    var osnova = tajni.slice(0, tajni.lastIndexOf("-"));   // deo pre poslednje crtice je ime
+    licno = S.ziri.filter(function(i){ return slug(i)===osnova; })[0] || "";
+    KLJUC = KLJUC+"-"+osnova;
+  } else if(licno) KLJUC = KLJUC+"-"+slug(licno);
 
   var stanje = { ime:"", ocene:{} };
   try{ var s = JSON.parse(localStorage.getItem(KLJUC)||"null"); if(s && s.ocene) stanje = s; }catch(e){}
   if(licno) stanje.ime = licno;
-  function sacuvaj(){ try{ localStorage.setItem(KLJUC, JSON.stringify(stanje)); }catch(e){} }
+  function sacuvajLokalno(){ try{ localStorage.setItem(KLJUC, JSON.stringify(stanje)); }catch(e){} }
+  // svaka izmena: odmah u localStorage, pa na server (ako je link sa tajnim kljucem)
+  function sacuvaj(){ if(tajni) stanje.nesacuvano = true; sacuvajLokalno(); srvZakazi(); }
 
   function tost(t){ var x=el("div","tost",esc(t)); document.body.appendChild(x); setTimeout(function(){x.remove();},2200); }
+
+  // ---- cuvanje na serveru ----
+  // stanje.nesacuvano = lokalno ima izmena koje server jos nije potvrdio (pamti se i u localStorage, pa prezivi zatvaranje stranice)
+  var API = "/api/ocene?k="+encodeURIComponent(tajni);
+  var SYNC = { ucitavam:"Učitavam ocene...", cuvam:"Čuvam...", sacuvano:"Sačuvano", greska:"Nije sačuvano, pokušavam ponovo", lokalno:"Link nije prepoznat: ocene ostaju samo na ovom uređaju. Javi organizatoru." };
+  var srv = { spreman:false, odbijen:false, salje:false, tajmer:null, pokusaj:0, status: tajni ? "ucitavam" : "" };
+  function srvStatus(st){
+    srv.status = st;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-sync]"),function(e){ e.hidden = !st; e.className = "sync "+st; e.textContent = SYNC[st]||""; });
+  }
+  function zaSlanje(){ return JSON.stringify({ ocene: stanje.ocene, zakljucano: !!stanje.zakljucano }); }
+  function srvZakazi(odmah){
+    if(!tajni || !srv.spreman) return;   // dok traje prvo ucitavanje samo pamtimo; posle njega ide sve sto je nesacuvano
+    srvStatus("cuvam");
+    clearTimeout(srv.tajmer); srv.tajmer = setTimeout(srvPosalji, odmah ? 0 : 600);
+  }
+  function srvPosalji(){
+    clearTimeout(srv.tajmer);
+    if(!srv.spreman || srv.salje || !stanje.nesacuvano) return;
+    srv.salje = true;
+    var poslato = zaSlanje();
+    fetch(API, { method:"PUT", headers:{ "Content-Type":"application/json" }, body: poslato, keepalive: true })
+      .then(function(r){ return r.json().then(function(d){ return { st:r.status, d:d }; }); })
+      .then(function(x){
+        srv.salje = false;
+        if(x.st===409){ primeniServer(x.d); return; }   // na serveru je vec zakljucano: server pobedjuje
+        if(x.st!==200) throw new Error("status "+x.st);
+        srv.pokusaj = 0;
+        if(zaSlanje()!==poslato){ srvPosalji(); return; }   // u medjuvremenu je bilo izmena
+        delete stanje.nesacuvano; sacuvajLokalno(); srvStatus("sacuvano");
+      })
+      .catch(function(){
+        srv.salje = false; srv.pokusaj++;
+        srvStatus("greska");
+        clearTimeout(srv.tajmer); srv.tajmer = setTimeout(srvPosalji, Math.min(20000, 2000*srv.pokusaj));
+      });
+  }
+  function primeniServer(d){
+    stanje.ocene = (d && d.ocene) || {};
+    stanje.zakljucano = !!(d && d.zakljucano);
+    delete stanje.nesacuvano;
+    sacuvajLokalno(); osveziSve(); srvStatus("sacuvano");
+  }
+  function srvUcitaj(){
+    fetch(API, { cache:"no-store" })
+      .then(function(r){ return r.json().then(function(d){ return { st:r.status, d:d }; }); })
+      .then(function(x){
+        if(x.st===403){ srv.odbijen = true; srvStatus("lokalno"); return; }   // kljuc ne postoji: radi samo lokalno
+        if(x.st!==200) throw new Error("status "+x.st);
+        srv.spreman = true; srv.pokusaj = 0;
+        if(!licno && x.d.ime) licniRezim(x.d.ime);
+        var pod = document.getElementById("oc-pod");
+        if(pod) pod.textContent = "Ocene se čuvaju na serveru čim ih uneseš, pa ih preko svog linka vidiš na bilo kom uređaju. Organizator ih vidi uživo.";
+        var imaLokalno = Object.keys(stanje.ocene||{}).length>0 || !!stanje.zakljucano;
+        if(x.d.zakljucano) primeniServer(x.d);                    // zakljucano na serveru: samo za citanje
+        else if(stanje.nesacuvano) srvZakazi(true);               // lokalne izmene koje server jos nema: salji ih
+        else if(x.d.azurirano) primeniServer(x.d);                // server ima podatke: oni pobedjuju
+        else if(imaLokalno){ stanje.nesacuvano = true; sacuvajLokalno(); srvZakazi(true); }   // server prazan, lokalno ima: posalji lokalne
+        else srvStatus("sacuvano");
+      })
+      .catch(function(){
+        srv.pokusaj++; srvStatus("greska");
+        setTimeout(srvUcitaj, Math.min(20000, 2000*srv.pokusaj));
+      });
+  }
 
   // kriterijumi
   var krit = document.getElementById("krit");
@@ -223,13 +305,15 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
   var sel = document.getElementById("ime");
   S.ziri.forEach(function(i){ var o=document.createElement("option"); o.value=i; o.textContent=i; sel.appendChild(o); });
   sel.value = stanje.ime || "";
-  sel.addEventListener("change",function(){ stanje.ime = sel.value; sacuvaj(); });
-  if(licno){
-    sel.disabled = true;
+  sel.addEventListener("change",function(){ stanje.ime = sel.value; sacuvajLokalno(); });
+  function licniRezim(ime){
+    if(S.ziri.indexOf(ime)<0){ var o=document.createElement("option"); o.value=ime; o.textContent=ime; sel.appendChild(o); }   // probni nalog: ime stize sa servera
+    stanje.ime = ime; sel.value = ime; sel.disabled = true;
     var pozdrav = document.querySelector(".hero h1");
-    if(pozdrav) pozdrav.textContent = "Hvala, "+licno.split(" ")[0]+", što si u žiriju STVARAJ-a.";
-    sacuvaj();
+    if(pozdrav) pozdrav.textContent = "Hvala, "+ime.split(" ")[0]+", što si u žiriju STVARAJ-a.";
+    sacuvajLokalno();
   }
+  if(licno) licniRezim(licno);
 
   function zbir(id){
     var o = (stanje.ocene[id]||{}).s || {}, uk=0, n=0;
@@ -292,6 +376,18 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
     lista.appendChild(d); kartice[id]=d; osveziZbir(id);
   });
 
+  // posle ucitavanja sa servera: sve na stranici se uskladjuje sa objektom stanje
+  function osveziSve(){
+    ids.forEach(function(id){
+      var o = stanje.ocene[id]||{}, s = o.s||{};
+      Array.prototype.forEach.call(kartice[id].querySelectorAll(".ocene button"),function(x){ x.setAttribute("aria-pressed", String(s[x.dataset.k]===Number(x.dataset.v))); });
+      var ta = kartice[id].querySelector("textarea"); if(ta){ ta.value = o.b||""; ta.disabled = !!stanje.zakljucano; }
+      osveziZbir(id);
+    });
+    crtajRang(); primeniFilter(); osveziStart();
+    if(!wiz.hidden) crtajWiz();
+  }
+
   // filter
   var filter = "sve", fEl = document.getElementById("filter");
   function primeniFilter(){
@@ -339,6 +435,12 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
   document.getElementById("kopiraj").addEventListener("click", kopiraj);
 
   document.getElementById("obrisi").addEventListener("click",function(){
+    if(srv.spreman){   // link sa tajnim kljucem: brise se i na serveru, osim ako je vec zakljucano
+      if(stanje.zakljucano){ tost("Ocene su zaključane i ne mogu da se obrišu."); return; }
+      if(!confirm("Obrisati sve tvoje ocene i beleške? Brišu se i na serveru.")) return;
+      stanje.ocene = {}; sacuvaj(); osveziSve(); srvZakazi(true);
+      return;
+    }
     if(!confirm("Obrisati sve tvoje ocene i beleške na ovom uređaju?")) return;
     stanje.ocene = {}; stanje.zakljucano = false; sacuvaj(); location.reload();
   });
@@ -359,7 +461,7 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
   function crtajWiz(){
     var L = !!stanje.zakljucano;
     var h = '<div class="wiz-traka"><button type="button" class="wiz-x" data-a="zatvori" aria-label="Zatvori">&times;</button><span>'+
-      (wi<ids.length ? (wi+1)+' / '+ids.length : 'Pregled')+'</span><span class="wiz-tacke">'+tacke()+'</span></div>';
+      (wi<ids.length ? (wi+1)+' / '+ids.length : 'Pregled')+'</span><span class="sync '+srv.status+'" data-sync role="status"'+(srv.status?'':' hidden')+'>'+esc(SYNC[srv.status]||"")+'</span><span class="wiz-tacke">'+tacke()+'</span></div>';
     if(wi >= ids.length){
       h += '<div class="wiz-kraj"><div class="wiz-tim"><h2>'+(L?'Ocene su zaključane':'Pregled pre zaključavanja')+'</h2><p class="wiz-kratko">'+
         (L?'Hvala! Pošalji ocene organizatoru ili ih kopiraj.':'Klikni na tim da se vratiš na njega. Kad zaključaš, ocene više ne mogu da se menjaju.')+'</p></div><div class="wiz-pregled">';
@@ -416,7 +518,7 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
       var nepotpuno = ids.filter(function(id){ return !zbir(id).pun; }).length;
       var pitanje = (nepotpuno ? nepotpuno+(nepotpuno===1?" tim nije":" timova nije")+" potpuno ocenjeno. " : "")+"Zaključati ocene? Posle toga ne mogu da se menjaju.";
       if(!confirm(pitanje)) return;
-      stanje.zakljucano = true; sacuvaj();
+      stanje.zakljucano = true; sacuvaj(); srvZakazi(true);   // zakljucavanje ide na server odmah, bez cekanja
       Array.prototype.forEach.call(document.querySelectorAll("#lista textarea"),function(t){ t.disabled = true; });
       crtajWiz(); tost("Ocene su zaključane.");
     }
@@ -440,6 +542,13 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
     else if(e.key==="Escape") zatvori();
   });
   osveziStart();
+
+  // server: prvo ucitavanje i slanje zaostalih izmena kad se stranica sakrije ili zatvori
+  if(tajni){
+    srvStatus("ucitavam"); srvUcitaj();
+    document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden" && stanje.nesacuvano) srvPosalji(); });
+    window.addEventListener("pagehide",function(){ if(stanje.nesacuvano) srvPosalji(); });
+  }
 })();
 </script>
 </body>

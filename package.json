@@ -1,0 +1,8 @@
+{
+  "name": "stvaraj-sajt",
+  "private": true,
+  "description": "Sajt hakatona STVARAJ. Statički HTML bez build koraka; package.json postoji samo zbog /api funkcija (ocene žirija u Vercel Blob-u).",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
