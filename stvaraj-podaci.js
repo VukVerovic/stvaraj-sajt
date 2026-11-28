@@ -23,7 +23,7 @@ window.STVARAJ = {
       skala: ["Nejasno ili probijeno vreme", "Uredu", "Jasno i ubedljivo"] }
   ],
 
-  ziri: ["Zorana Branković", "Nemanja Đorđević", "Igor Ilić", "Marko Carević", "Jovan Milićević", "Bojan Jović"],
+  ziri: ["Zorana Branković", "Nemanja Đorđević", "Igor Ilić", "Marko Carević", "Jovan Milićević", "Bojan Jović", "Predrag Nikolić"],
 
   mentori: {
     "sava-pavlovic": { ime: "Sava Pavlović", uloga: "CEO, Farmit", oblast: "Biznis" },
