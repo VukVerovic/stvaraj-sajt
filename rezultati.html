@@ -106,7 +106,8 @@ table.rez{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;
 
   // isti redosled i redni brojevi kao na stranici za žiri: redom kroz mentorske grupe, bez timova koji nisu došli
   var BR = {}, sviRedom = [];
-  S.grupe.forEach(function(g){ g.timovi.forEach(function(id){ sviRedom.push(id); BR[id] = sviRedom.length; }); });
+  if (S.redosled) S.redosled.forEach(function(id){ sviRedom.push(id); BR[id] = sviRedom.length; });
+  else S.grupe.forEach(function(g){ g.timovi.forEach(function(id){ sviRedom.push(id); BR[id] = sviRedom.length; }); });
   var ids = sviRedom.filter(function(id){ return S.timovi[id] && S.timovi[id].status !== "nije-dosao"; });
 
   // isto računanje kao u ziri.html: težina * ocena / 5

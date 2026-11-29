@@ -325,7 +325,8 @@ textarea{width:100%;min-height:76px;margin-top:6px;font:400 15px/1.5 var(--f-tek
   // lista timova (abecedno)
   // redni brojevi: redom kroz mentorske grupe (1 Disruptor ... 16 Borojević); ko nije došao ispada, brojevi ostaju
   var BR = {}, sviRedom = [];
-  S.grupe.forEach(function(g){ g.timovi.forEach(function(id){ sviRedom.push(id); BR[id] = sviRedom.length; }); });
+  if (S.redosled) S.redosled.forEach(function(id){ sviRedom.push(id); BR[id] = sviRedom.length; });
+  else S.grupe.forEach(function(g){ g.timovi.forEach(function(id){ sviRedom.push(id); BR[id] = sviRedom.length; }); });
   var ids = sviRedom.filter(function(id){ return S.timovi[id] && S.timovi[id].status !== "nije-dosao"; });
   var lista = document.getElementById("lista"), zbirEl = {}, kartice = {};
 

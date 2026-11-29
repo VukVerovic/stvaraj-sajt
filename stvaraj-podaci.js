@@ -23,6 +23,12 @@ window.STVARAJ = {
       skala: ["Nejasno ili probijeno vreme", "Uredu", "Jasno i ubedljivo"] }
   ],
 
+  /* Redosled pitchova u nedelju (29. 11.), objava u 17:15. Pauza 5 min posle pauzaPosle-tog tima.
+     Žiri i rezultati numerišu timove po ovom redosledu. */
+  redosled: ["hallucination", "bg-pacers", "sova", "bantulic", "clyvio", "nucipal", "devojke",
+             "pavlovic", "shortlist", "borojevic", "disruptor", "databaes", "edit", "fonizz"],
+  pauzaPosle: 7,
+
   ziri: ["Zorana Branković", "Nemanja Đorđević", "Igor Ilić", "Marko Carević", "Jovan Milićević", "Bojan Jović", "Predrag Nikolić"],
 
   mentori: {
