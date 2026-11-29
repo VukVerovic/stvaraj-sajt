@@ -23,11 +23,12 @@ window.STVARAJ = {
       skala: ["Nejasno ili probijeno vreme", "Uredu", "Jasno i ubedljivo"] }
   ],
 
-  /* Redosled pitchova u nedelju (29. 11.), objava u 17:15. Pauza 5 min posle pauzaPosle-tog tima.
+  /* Redosled pitchova u nedelju (29. 11.), objava u 17:15. Bez pauze između timova.
+     Andrej Bantulić otkazao pitch (29. 11. 16:43), izbačen iz redosleda.
      Žiri i rezultati numerišu timove po ovom redosledu. */
-  redosled: ["hallucination", "bg-pacers", "sova", "bantulic", "clyvio", "nucipal", "devojke",
+  redosled: ["hallucination", "bg-pacers", "sova", "clyvio", "nucipal", "devojke",
              "pavlovic", "shortlist", "borojevic", "disruptor", "databaes", "edit", "fonizz"],
-  pauzaPosle: 7,
+  pauzaPosle: 0,
 
   ziri: ["Zorana Branković", "Nemanja Đorđević", "Igor Ilić", "Marko Carević", "Jovan Milićević", "Bojan Jović", "Predrag Nikolić"],
 
@@ -156,7 +157,7 @@ window.STVARAJ = {
         ["Jana Ninić", "AIK Banka; ETF softversko inženjerstvo"]],
       problem: "Zahtev za službeni put danas ide na papiru. Ideja je jedan elektronski zahtev koji povezuje sve službe u odobravanju, sa bržom obradom i praćenjem statusa.",
       pazite: ["Napisano je kao rešenje, bez brojeva. Pitajte koliko jedan zahtev danas košta u vremenu i da li bi druge firme platile, a ne samo njihova.", "Interni workflow alati su generični, pa im treba ugao."] },
-    "bantulic": { naziv: "Andrej Bantulić", solo: true, grupa: 7, status: "potvrdjeno",
+    "bantulic": { naziv: "Andrej Bantulić", solo: true, grupa: 7, status: "nije-dosao",
       kratko: "Prevod u realnom vremenu za događaje, umesto skupih simultanih prevodilaca.",
       clanovi: [["Andrej Bantulić", "ETF master, frilenser, programer"]],
       problem: "Simultani prevod za događaje košta do 2.000 EUR po jeziku. Andrej je razgovarao sa 30+ organizatora dok pravi proizvod za prevod u realnom vremenu (Vavilon).",
