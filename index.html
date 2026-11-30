@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>STVARAJ · SEE UP Build Session #01</title>
-<meta name="description" content="STVARAJ je dvodnevni startap hakaton u Beogradu za mlade do 30 godina. Od problema do MVP-ja i prvih kupaca, sam ili u timu do troje. Besplatno, prijave do 19. novembra.">
+<meta name="description" content="STVARAJ, SEE UP Build Session #01, je završen. 80+ prijavljenih timova, 13 u finalu, 36 sati. Pobednici: Nucipal, Sova i DEVojke.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sr_RS">
-<meta property="og:title" content="STVARAJ · AI je ubrzao sve. Sada je red na nas da stvaramo.">
-<meta property="og:description" content="SEE UP Build Session #01 · 28–29. novembar, Beograd. Do 30 godina, ne moraš da programiraš. Besplatno, prijave do 19. novembra.">
+<meta property="og:title" content="STVARAJ · Pobednici i hvala svima koji su stvarali">
+<meta property="og:description" content="SEE UP Build Session #01 · 28–29. novembar, Beograd. 1. mesto Nucipal, 2. Sova, 3. DEVojke.">
 <meta property="og:url" content="https://buildsessions.seeup.net/stvaraj">
 <meta property="og:image" content="https://buildsessions.seeup.net/og-stvaraj.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="STVARAJ, SEE UP Build Session #01. Beograd, 28–29. novembar 2026. Prijave do 19. novembra.">
+<meta property="og:image:alt" content="STVARAJ, SEE UP Build Session #01. Beograd, 28–29. novembar 2026.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="STVARAJ · AI je ubrzao sve. Sada je red na nas da stvaramo.">
-<meta name="twitter:description" content="SEE UP Build Session #01 · 28–29. novembar, Beograd. Do 30 godina, ne moraš da programiraš. Besplatno, prijave do 19. novembra.">
+<meta name="twitter:title" content="STVARAJ · Pobednici i hvala svima koji su stvarali">
+<meta name="twitter:description" content="SEE UP Build Session #01 · 28–29. novembar, Beograd. 1. mesto Nucipal, 2. Sova, 3. DEVojke.">
 <!--
 SEE UP Build Session #01 · STVARAJ · v6 (plan v2 i tab „Sajt i dizajn“, 27. 10. 2026)
 Identitet prati SEE UP: crna/bela, plutajuća pill navigacija, pill dugmad verzalom, oblici krug / list / polukrug,
@@ -340,6 +340,17 @@ section.nastavak[id]{scroll-margin-top:calc(16px - var(--pad2))}
 .stub:nth-child(1) i{background:var(--sunce)}
 .stub:nth-child(2) i{background:var(--pink)}
 .stub:nth-child(3) i{background:var(--violet)}
+.pobednici .stub .tim{font:700 17px/1.3 var(--f-naslov);font-stretch:100%;color:#fff;margin-top:-4px}
+.pobednici .stub .opis{font-size:15px;line-height:1.45;color:var(--tekst-2);max-width:34ch}
+.pobednici .stub .iznos{font-size:clamp(34px,4.4vw,64px)}
+.foto-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(40px,4vw,56px);max-width:720px}
+.foto-par img,.galerija img{display:block;width:100%;height:auto;border-radius:16px}
+.foto-par figcaption,.galerija figcaption{margin-top:10px;font-size:14px;line-height:1.4;color:var(--tekst-2)}
+.galerija{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,48px)}
+.galerija .siroko{grid-column:1/-1}
+@media (max-width:640px){.galerija{grid-template-columns:1fr}.foto-par{gap:10px}}
+.infobip-red{margin-top:clamp(40px,4vw,56px);padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font-size:15px;line-height:1.5;color:var(--tekst-2);max-width:70ch}
+.infobip-red b{color:#fff;font-weight:500}
 .stub .mesto{border-top:2px solid #fff;padding-top:12px;font:500 16px/1.3 var(--f-tekst);color:var(--tekst-2)}
 .dodatno{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:56px}
 .dodatno div{border-top:1px solid var(--linija);padding-top:20px}
@@ -943,13 +954,12 @@ section.pravila-sek[id]{scroll-margin-top:96px}
   <div class="lock"><a class="lock-a" href="https://seeup.net" target="_blank" rel="noopener" aria-label="SEE UP, seeup.net, otvara se u novom prozoru"><svg viewBox="0 0 200 43" aria-hidden="true"><use href="#seeup"/></svg></a><span aria-hidden="true">×</span><a class="lock-a" href="https://project011-bg.vercel.app" target="_blank" rel="noopener" aria-label="Project 011, otvara se u novom prozoru"><svg class="p011" viewBox="0 0 149.47 43" aria-hidden="true"><use href="#p011-mali"/></svg></a></div>
   <button class="meni-dugme" id="meni-dugme" type="button" aria-expanded="false" aria-controls="meni" aria-label="Otvori meni">Meni</button>
   <ul class="linkovi" id="meni">
-    <li><a href="#za-koga">Za koga</a></li>
-    <li><a href="#vikend">Vikend</a></li>
-    <li><a href="#ljudi">Mentori i žiri</a></li>
-    <li><a href="#nagrade">Nagrade</a></li>
-    <li><a href="#pitanja">Pitanja</a></li>
+    <li><a href="#pobednici">Pobednici</a></li>
+    <li><a href="#slike">Slike</a></li>
+    <li><a href="#hvala">Mentori i žiri</a></li>
+    <li><a href="#partneri">Partneri</a></li>
   </ul>
-  <a class="btn nav-cta" href="#prijava" data-prijava data-umami-event="prijava-klik">Prijavi se</a>
+  <a class="btn nav-cta" href="#pobednici">Pobednici</a>
 </div></div></nav>
 
 <main id="sadrzaj" tabindex="-1">
@@ -958,21 +968,21 @@ section.pravila-sek[id]{scroll-margin-top:96px}
 <header class="hero" id="vrh">
   <div class="wrap hero-grid">
   <div class="hero-tekst">
-    <p class="ime"><span translate="no">SEE UP Build Session&nbsp;#01</span> · startap hakaton</p>
+    <p class="ime"><span translate="no">SEE UP Build Session&nbsp;#01</span> · startap hakaton · završen</p>
     <h1 class="izdanje" translate="no">STVARAJ</h1>
-    <p class="glavna"><span>AI je ubrzao sve.</span> <span>Sada je red na nas da stvaramo.</span></p>
+    <p class="glavna"><span>Hvala svima</span> <span>koji su stvarali.</span></p>
     <div class="red">
       <div>
-        <p class="lead"><b>Subota: od problema do prve verzije.<br>Nedelja: od prve verzije do prvih kupaca.</b><br> Tema je slobodna: kreni od problema koji ti je blizak. Mentori i AI alati su tu oba dana.</p>
+        <p class="lead"><b>Više od 80 timova se prijavilo, 13 je došlo da gradi.</b><br> Za 36 sati prešli su put od problema i razgovora sa korisnicima, preko prve verzije proizvoda, do pitcha pred žirijem.</p>
         <div class="akcije" id="hero-akcije">
-          <a class="btn" href="#prijava" data-prijava data-umami-event="prijava-klik">Prijavi se</a>
-          <a class="btn svetlo" href="#vikend">Kako izgleda vikend</a>
+          <a class="btn" href="#pobednici">Pobednici</a>
+          <a class="btn svetlo" href="#hvala">Mentori i žiri</a>
         </div>
       </div>
       <ul class="cinjenice">
-        <li><b>28–29.&nbsp;novembar</b><span>subota i nedelja</span></li>
-        <li><b>CDT Hub, 6.&nbsp;sprat</b><span>Kneza Miloša 12, Beograd</span></li>
-        <li><b>Prijave do 19.&nbsp;novembra</b></li>
+        <li><b>80+&nbsp;timova</b><span>prijavljeno</span></li>
+        <li><b>13&nbsp;timova</b><span>u finalu</span></li>
+        <li><b>28–29.&nbsp;novembar</b><span>CDT Hub, Beograd</span></li>
       </ul>
     </div>
   </div>
@@ -980,7 +990,7 @@ section.pravila-sek[id]{scroll-margin-top:96px}
     <i class="b list pink"></i>
     <i class="b krug sunce-b"></i>
     <i class="b pol violet"></i>
-    <i class="b krug bela"><span>45</span></i>
+    <i class="b krug bela"><span>13</span></i>
     <i class="b krug oko"><svg viewBox="89 0 43 43"><use href="#seeup-oko-putanje" fill="currentColor"/></svg></i>
     <i class="b list2 narandza"></i>
     <i class="b pol2 crimson"></i>
@@ -990,79 +1000,52 @@ section.pravila-sek[id]{scroll-margin-top:96px}
   </div>
 </header>
 
-<!-- 2. NAGRADE I PARTNERI (crna) -->
-<section class="sek" id="nagrade" aria-labelledby="nagrade-n">
+<!-- 2. POBEDNICI (crna). Proglašenje 29. 11. 2026. -->
+<section class="sek" id="pobednici" aria-labelledby="pobednici-n">
   <div class="wrap">
-    <h2 id="nagrade-n">Nagrade za prva tri tima.</h2>
-    <p class="podnaslov">Novac za prva dva mesta, a za prva tri tima i mogućnost nastavka u okviru SEE&nbsp;UP-a.</p>
-    <!-- 29. 10.: nagrade u dinarima (Vuk); 3. mesto bez novca, sa podrškom SEE UP-a. Potvrđeno 22. 11. 2026 (Svetislav): 100.000 i 40.000 dinara, set knjiga i nastavak sa SEE UP-om za prva tri. -->
-    <ol class="stubovi">
-      <li class="stub"><span class="mesto">1.&nbsp;mesto</span><span class="iznos">100.000<small>dinara</small></span></li>
-      <li class="stub"><span class="mesto">2.&nbsp;mesto</span><span class="iznos">40.000<small>dinara</small></span></li>
+    <h2 id="pobednici-n">Pobednici.</h2>
+    <p class="podnaslov">Žiri je ocenjivao problem i dokaz, MVP, biznis i prve kupce, tim i pitch. Prva tri tima imaju mogućnost nastavka u okviru SEE&nbsp;UP-a.</p>
+    <ol class="stubovi pobednici">
+      <li class="stub"><i style="--v:1"></i><span class="mesto">1.&nbsp;mesto · 100.000&nbsp;dinara</span><span class="iznos" translate="no">Nucipal</span><span class="tim">Igor Đurić, Milan Došlić</span><span class="opis">AI agent koji se sam uključi kad nešto krene naopako u produkciji, pronađe uzrok i predloži kako da se sistem oporavi.</span></li>
+      <li class="stub"><i style="--v:.74"></i><span class="mesto">2.&nbsp;mesto · 40.000&nbsp;dinara</span><span class="iznos" translate="no">Sova</span><span class="tim">Sonja Simović</span><span class="opis">AI alat koji veleprodajama pokazuje koliko ih koštaju rabati i koliki je rabat optimalan za svakog kupca.</span></li>
+      <li class="stub"><i style="--v:.52"></i><span class="mesto">3.&nbsp;mesto</span><span class="iznos" translate="no">DEVojke</span><span class="tim">Tamara Lukić, Jana Ninić</span><span class="opis"><span translate="no">MyHealthFamily</span>: zdravstveni kartoni cele porodice na jednom telefonu, sa fokusom na decu i trudnoću.</span></li>
     </ol>
-    <!-- 29. 10.: 3. mesto nema novčanu nagradu; ono što dobijaju sva tri tima je ispod, u grupi „Prva tri tima“. -->
-    <div class="nagrade-plus">
-      <div class="np-grupa np-tri">
-        <p class="np-oznaka">Prva tri tima</p>
-        <div class="np-kartice">
-          <div class="np-kartica"><h3>Podrška SEE UP-a</h3><p>Mogućnost nastavka u okviru SEE UP-a: mentorstvo, pomoć u osnivanju startapa, razvoju proizvoda i dolasku do prvih kupaca, uz veze sa osnivačima i partnerima, pa i ulazak u SEE UP kohortu. Posle 30&nbsp;dana proveravamo dokle ste stigli.</p></div>
-          <div class="np-kartica"><!-- Bez Microsoft/Azure logoa: traži licencu ili odobrenje Microsofta. --><h3><span translate="no">Microsoft Azure</span> krediti</h3><figure class="dod-vizual"><span class="dod-broj"><small>do</small> 150.000&nbsp;$</span></figure><p>Mogućnost kredita kroz <span translate="no">Microsoft Azure Sponsorship</span>, za cloud i AI servise na <span translate="no">Azure</span>-u, od servera i baza podataka do AI modela.</p></div>
-        </div>
-      </div>
-      <div class="np-grupa np-svi">
-        <p class="np-oznaka">Svaki tim</p>
-        <div class="np-kartice">
-          <div class="np-kartica"><h3>Knjiga „Stvaraj“</h3><p>Primerak knjige „Stvaraj“ Milovana Dekića, u izdanju izdavačke kuće Finesa, bez obzira na plasman. Po njenom metodu radite ceo vikend, od problema i hipoteza do prvih kupaca, a knjiga ostaje kao vodič i kad se vikend završi.</p></div>
-        </div>
-      </div>
+
+    <!-- Fotografije sa proglašenja (Canon, 29. 11.). Za DEVojke nema jasne fotografije sa proglašenja. -->
+    <div class="foto-par">
+      <figure><img src="slike/nucipal.jpg" alt="Tim Nucipal sa čekom za prvo mesto, 100.000 dinara" width="800" height="1000" loading="lazy" decoding="async"><figcaption>Nucipal, 1.&nbsp;mesto</figcaption></figure>
+      <figure><img src="slike/sova.jpg" alt="Sonja Simović iz tima Sova sa čekom za drugo mesto, 40.000 dinara" width="800" height="1000" loading="lazy" decoding="async"><figcaption>Sova, 2.&nbsp;mesto</figcaption></figure>
     </div>
 
-    <!-- 23. 11.: Infobip Startup Tribe Reward Track (tekst i logo od Ilije). Nezavisan od plasmana. Logo: zvanični PNG, proporcije sačuvane, vodi na startups.infobip.com. -->
-    <div class="track" id="infobip">
-      <div class="track-glava">
-        <a class="track-logo" href="https://startups.infobip.com/" target="_blank" rel="noopener"><img src="infobip-startup-tribe-logo.png" alt="Infobip Startup Tribe" width="1650" height="250" loading="lazy" decoding="async"></a>
-        <h3><span translate="no">Infobip Startup Tribe</span> Reward Track</h3>
-        <p>Nastavi da gradiš i posle hakatona.</p>
-      </div>
-      <div class="track-telo">
-        <ul class="track-iznosi" aria-label="Paketi kredita">
-          <li>5k<small>kredita</small></li>
-          <li>7k<small>kredita</small></li>
-          <li>10k<small>kredita</small></li>
-        </ul>
-        <p class="track-ukupno">Ukupno 22k u kreditima za korišćenje <span translate="no">Infobip</span> platforme.</p>
-        <p><span translate="no">Infobip</span> podržava STVARAJ sa tri paketa kredita. Paketi su namenjeni timovima koji imaju konkretnu primenu za <span translate="no">Infobip</span> servise i mogu da ih iskoriste za dalji razvoj svog rešenja.</p>
-        <p>Dobitnike bira <span translate="no">Infobip</span> među timovima sa shortlista organizatora, prema tome koliko njihova platforma može da doprinese projektu. Ovaj track je nezavisan od prvog, drugog i trećeg mesta na hakatonu.</p>
-        <p><a href="https://www.infobip.com/docs/developer-resources" target="_blank" rel="noopener"><span translate="no">Infobip</span> dokumentacija</a></p>
-      </div>
-    </div>
+    <!-- 29. 11.: Infobip je dodelio kredite trojici timova (nezavisno od plasmana). Namerno mali red: pobednici su glavni. -->
+    <p class="infobip-red" id="infobip"><span translate="no">Infobip Startup Tribe</span> je dodelio kredite za svoju platformu timovima <b translate="no">EDIT</b>, <b translate="no">Clyvio</b> i <b translate="no">ShortList</b>.</p>
 
     <!-- Partneri. Microsoft/Azure logo ne stavljati bez licence ili odobrenja Microsofta (microsoft.com/trademarks); Azure ostaje samo tekstom u nagradama. -->
     <div class="par-red partneri-blok" id="partneri">
       <div>
         <h3 class="h-mali" id="partneri-n">Partneri</h3>
-        <p>Alat sa kojim timovi grade, platforma za komunikaciju sa korisnicima, prostor u kom radimo ceo vikend i izdavač knjige „Stvaraj“.</p>
+        <p>Hvala partnerima: alat sa kojim su timovi gradili, platforma za komunikaciju sa korisnicima, prostor u kom smo radili ceo vikend i izdavač knjige „Stvaraj“.</p>
       </div>
       <div>
         <!-- Logo: wordmark za tamnu pozadinu (homarr-labs/dashboard-icons). Pre objave zameniti zvaničnim fajlom od Lovable-a [TBD Ilija/Lazar]. -->
         <div class="partner">
           <p class="partner-ime"><img src="lovable-logo.svg" alt="Lovable" width="911" height="155"></p>
-          <p><span translate="no">Lovable</span> pravi web aplikacije iz opisa na običnom jeziku. Opišeš šta aplikacija treba da radi, a <span translate="no">Lovable</span> napiše kod, poveže bazu i objavi je. Timovi ga na vikendu koriste da za nekoliko sati dođu do prve verzije koju mogu da pokažu korisnicima i žiriju.</p>
+          <p><span translate="no">Lovable</span> pravi web aplikacije iz opisa na običnom jeziku. Opišeš šta aplikacija treba da radi, a <span translate="no">Lovable</span> napiše kod, poveže bazu i objavi je. Timovi su ga koristili da za nekoliko sati dođu do prve verzije koju mogu da pokažu korisnicima i žiriju.</p>
         </div>
         <!-- Infobip Startup Tribe: zvanični logo (23. 11.), link na Startup Tribe sajt. -->
         <div class="partner">
           <p class="partner-ime partner-infobip"><a href="https://startups.infobip.com/" target="_blank" rel="noopener"><img src="infobip-startup-tribe-logo.png" alt="Infobip Startup Tribe" width="1650" height="250" loading="lazy" decoding="async"></a></p>
-          <p><span translate="no">Infobip</span> je platforma za komunikaciju sa korisnicima. Timovi mogu da je povežu sa svojim proizvodom i koriste za verifikaciju korisnika, slanje obaveštenja i korisničku podršku, kroz kanale poput SMS-a, <span translate="no">WhatsApp</span>-a i imejla. <a href="#infobip">Reward track sa kreditima</a>.</p>
+          <p><span translate="no">Infobip</span> je platforma za komunikaciju sa korisnicima. Timovi mogu da je povežu sa svojim proizvodom i koriste za verifikaciju korisnika, slanje obaveštenja i korisničku podršku, kroz kanale poput SMS-a, <span translate="no">WhatsApp</span>-a i imejla. Krediti su otišli timovima <span translate="no">EDIT</span>, <span translate="no">Clyvio</span> i <span translate="no">ShortList</span>.</p>
         </div>
         <!-- CDT Hub: znak dobijen od Vuka 28. 10. (200×200 PNG). -->
         <div class="partner">
           <p class="partner-ime partner-cdt"><img src="cdt-hub-logo.png" alt="" width="200" height="200"><span translate="no">CDT Hub</span></p>
-          <p><span translate="no">CDT Hub</span> je prostor Centra za digitalnu transformaciju Privredne komore Srbije, mesto gde se sreću IT kompanije, startapi, investitori i tradicionalna privreda. Kod njih radimo oba dana: Kneza Miloša 12, Beograd, 6.&nbsp;sprat.</p>
+          <p><span translate="no">CDT Hub</span> je prostor Centra za digitalnu transformaciju Privredne komore Srbije, mesto gde se sreću IT kompanije, startapi, investitori i tradicionalna privreda. Kod njih smo radili oba dana.</p>
         </div>
         <!-- Finesa: logo iz PDF-a koji je poslao Vuk (29. 10.), bela verzija za tamnu pozadinu. -->
         <div class="partner">
           <p class="partner-ime partner-finesa"><img src="finesa-logo.svg" alt="Finesa" width="658" height="297"></p>
-          <p>Izdavačka kuća <span translate="no">Finesa</span> objavila je knjigu „Stvaraj“ Milovana Dekića, po čijoj metodologiji radimo ceo vikend. Svaki tim dobija primerak knjige.</p>
+          <p>Izdavačka kuća <span translate="no">Finesa</span> objavila je knjigu „Stvaraj“ Milovana Dekića, po čijoj metodologiji smo radili ceo vikend. Svaki tim je dobio primerak knjige.</p>
         </div>
         <!-- Naturalni partneri (28. 11., Sveta): Mandarina Cake Shop, NELT i Nutrino Lab, zajedno u jednom redu, odvojeno od partnera iznad.
              Mandarina: logo iz PDF-a (26. 11.), narandžasta varijanta bez kruga. Logoi NELT-a i Nutrino Lab-a fale, do tada ime tekstom [TBD]. -->
@@ -1074,121 +1057,29 @@ section.pravila-sek[id]{scroll-margin-top:96px}
             <li class="partner-ime" translate="no">Nutrino Lab</li>
           </ul>
         </div>
-        <div class="partner-ostalo">
-          <!-- Ostali partneri: kad se potvrde, svaki dobija isti red kao Lovable (ime + jedna rečenica kako ga timovi koriste). -->
-          <p>Imate alat koji pomaže u nekom od pet koraka? Pišite na <a href="mailto:emilija@seeup.net">emilija@seeup.net</a>.</p>
-        </div>
-      </div>
+              </div>
     </div>
   </div>
 </section>
 
-<!-- 2. PREDAVAČ (violet) -->
-<section class="sek violet-sek" id="predavac" aria-labelledby="predavac-n">
-  <div class="wrap predavac">
-    <!-- Biografija: CGA Belgrade (govornici), Finesa (Design Thinking, 10. izdanje). Nordeus: plan kaže ex-Nordeus, javni izvori ga i dalje vode u Nordeusu [TBD Milovan potvrdi]. -->
-    <div class="pred-vizual">
-      <div class="oblik o-pink pred-oblik"><img src="milovan-dekic.jpg" alt="Milovan Dekić drži predavanje" width="400" height="400" loading="lazy" decoding="async"></div>
-      <!-- Mockup knjige: Svetislav, 29. 10. -->
-      <figure class="pred-knjiga"><img src="stvaraj-knjiga.jpg" alt="Knjiga „Stvaraj“ Milovana Dekića, izdavačka kuća Finesa" width="800" height="800" loading="lazy" decoding="async"></figure>
-    </div>
-    <div class="pred-tekst">
-      <p class="natpis">Gostujući predavač</p>
-      <h2 id="predavac-n"><span>Milovan Dekić,</span> <span class="h2-pod">autor knjige „Stvaraj“</span></h2>
-      <p class="podnaslov">Milovan istražuje kako ljudi stvarno koriste proizvode i zašto. Kao User Research Lead u Nordeusu pomagao je timovima da odluke o igrama donose na osnovu istraživanja, a pre toga je predavao sociologiju na Univerzitetu u Beogradu.</p>
-      <p class="podnaslov">Koautor je knjige <b>„Design Thinking“</b> (sa Markom Jevtićem, deset izdanja). Nova knjiga <b>„Stvaraj“</b> (Finesa) donosi 10 taktika za pronalaženje ideja i pravljenje proizvoda uz AI, sa 55 vežbi i preko 100 primera. Po njoj radimo ceo vikend, a svaki tim dobija primerak.</p>
-      <div class="pred-blok">
-        <p class="pred-kad">Subota, 09:45–10:45</p>
-        <p><b>Uvodno predavanje:</b> kako se od ideje dođe do pravog problema, kako se proveravaju pretpostavke i kako se slaže pitch deck.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 3. ZAŠTO I ZA KOGA (bela, jedan ekran) -->
-<!-- Duža verzija ključne poruke iz taba Marketing [TBD Emilija]: tab još nema ključnu poruku. -->
-<section class="sek svetlo-sek" id="za-koga" aria-labelledby="za-koga-n">
+<!-- 4. VIKEND U SLIKAMA (crna). Fotografije: Canon, 28. i 29. 11. -->
+<section class="sek" id="slike" aria-labelledby="slike-n">
   <div class="wrap">
-    <div class="uvod2">
-      <h2 id="za-koga-n"><span>Kod više nije usko grlo.</span> <span>Problem jeste.</span></h2>
-      <p class="uvod2-tekst">AI je ubrzao i pojeftinio pravljenje softvera, pa radna verzija danas nastaje za vikend. Najteže je ostalo isto: naći pravi problem. Oko nas su milioni potencijalnih firmi, a tvoja najverovatnije počinje od problema koji ti je blizak, sa posla, fakulteta, iz porodičnog biznisa ili iz nečeg čime se baviš.</p>
-    </div>
-
-    <div class="kome">
-      <div>
-        <h3>Ne moraš da budeš programer.</h3>
-        <p>Dovoljno je da znaš problem. Prvu verziju praviš uz AI alate kao što je <span translate="no">Lovable</span>, a mentori su tu oba dana da ti pomognu da ih koristiš i da dođeš do rešenja.</p>
-      </div>
-      <!-- Tačna starosna granica po godini rođenja [TBD]: vidljivo u FAQ-u -->
-      <ul class="uslovi uslovi3">
-        <li class="u-pink"><b>do 30</b><span>godina</span></li>
-        <li><b>do 3</b><span>u timu, ili sam</span></li>
-        <li class="u-violet"><b>45</b><span>mesta</span></li>
-      </ul>
+    <h2 id="slike-n">Vikend u slikama.</h2>
+    <div class="galerija">
+      <figure class="siroko"><img src="slike/svi.jpg" alt="Grupna fotografija svih učesnika, mentora, žirija i organizatora na kraju vikenda" width="2000" height="766" loading="lazy" decoding="async"></figure>
+      <figure><img src="slike/predavanje.jpg" alt="Milovan Dekić drži uvodno predavanje punoj sali" width="1400" height="933" loading="lazy" decoding="async"><figcaption>Subota ujutru: uvodno predavanje Milovana Dekića</figcaption></figure>
+      <figure><img src="slike/rad.jpg" alt="Tim radi za stolom, sa laptopom i grickalicama" width="1400" height="933" loading="lazy" decoding="async"><figcaption>Subota: od problema do prve verzije</figcaption></figure>
+      <figure><img src="slike/pitch.jpg" alt="Tim drži pitch pred žirijem" width="1400" height="933" loading="lazy" decoding="async"><figcaption>Nedelja uveče: pitch pred žirijem</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- 4. KAKO IZGLEDA VIKEND + PROGRAM (crna) -->
-<section class="sek" id="vikend" aria-labelledby="vikend-n">
-  <div class="wrap">
-    <div class="program">
-      <div class="glava">
-        <h2 id="vikend-n">Pet koraka, od problema do prvih kupaca.</h2>
-      </div>
-      <ol class="koraci">
-        <li><h3>Pronađi problem</h3><p class="sta">Ko ga ima, koliko je važan i kako se danas rešava.</p></li>
-        <li><h3>Istraži tržište</h3><p class="sta">Ko već rešava isti problem i po čemu ste drugačiji.</p></li>
-        <li><h3>Napravi MVP</h3><p class="sta">Najmanja verzija koja radi i koju žiri može sam da proba.</p></li>
-        <li><h3>Pronađi prve kupce</h3><p class="sta">Kako dolazite do prvih deset kupaca za 30&nbsp;dana.</p></li>
-        <li><h3>Pitch</h3><p class="sta">Četiri minuta prezentacije sa demom, tri minuta pitanja.</p></li>
-      </ol>
-    </div>
-
-    <!-- Program (okvirno, plan v2 2.2; kraći prikaz, samo početna vremena) -->
-    <div class="satnica satnica-kratko" id="program">
-      <div class="satnica-glava">
-        <h3>Program</h3>
-      </div>
-      <div class="dan">
-        <h4>Subota <span>28.&nbsp;novembar</span></h4>
-        <p class="dan-fokus">Od problema do prvog MVP-ja</p>
-        <dl>
-          <div><dt>09:00</dt><dd><b>Registracija i otvaranje</b></dd></div>
-          <div><dt>09:45</dt><dd><b>Milovan Dekić, uvodno predavanje</b></dd></div>
-          <div><dt>11:00</dt><dd><b>Istraživanje problema i tržišta</b></dd></div>
-          <div><dt>13:00</dt><dd><b>Klopa</b></dd></div>
-          <div><dt>13:45</dt><dd><b>Lazar Jovanović, praktična <span translate="no">Lovable</span> radionica (online)</b></dd></div>
-          <div><dt>14:45</dt><dd><b>Rešenje i razvoj MVP-ja</b></dd></div>
-          <div><dt>17-18h</dt><dd><b>Klopa</b></dd></div>
-          <div><dt>17:30</dt><dd><b>Provera napretka sa mentorima</b></dd></div>
-          <div><dt>18:00</dt><dd><b>Rad na projektima, do 23:00</b></dd></div>
-        </dl>
-      </div>
-      <div class="dan">
-        <h4>Nedelja <span>29.&nbsp;novembar</span></h4>
-        <p class="dan-fokus">Od MVP-ja do prvih kupaca</p>
-        <dl>
-          <div><dt>09:00</dt><dd><b>Završavanje MVP-ja</b></dd></div>
-          <div><dt>11:30</dt><dd><b>Testiranje i poslovni model</b></dd></div>
-          <div><dt>12-13h</dt><dd><b>Klopa</b></dd></div>
-          <div><dt>14:00</dt><dd><b>Finalizacija i pitch deck</b></dd></div>
-          <div><dt>16:30</dt><dd><b>Rok za predaju projekata</b></dd></div>
-          <div><dt>17:15</dt><dd><b>Svi u sali, timovi i žiri</b></dd></div>
-          <div><dt>17:30</dt><dd><b>Finalni pitch pred žirijem</b></dd></div>
-          <div><dt>oko 20h</dt><dd><b>Proglašenje pobednika</b></dd></div>
-        </dl>
-      </div>
-      <p class="napomena">Satnica je okvirna.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 5. MENTORI I ŽIRI (bela) -->
-<section class="sek svetlo-sek" id="ljudi" aria-labelledby="ljudi-n">
+<!-- 5. HVALA: MENTORI I ŽIRI (bela) -->
+<section class="sek svetlo-sek" id="hvala" aria-labelledby="ljudi-n">
   <div class="wrap"><div class="prag">
-    <h2 id="ljudi-n">Ljudi koji će vam reći šta ne valja.</h2>
-    <p class="podnaslov">Mentori su uz timove oba dana, podeljeni po oblastima: tehnika, proizvod i biznis. Dolaze iz različitih firmi, generacija i iskustava, od osnivača startapa do ljudi koji vode proizvode u globalnim kompanijama. Ispod imena piše oko čega da ih pitaš.</p>
+    <h2 id="ljudi-n">Hvala.</h2>
+    <p class="podnaslov">Mentorima, koji su ostajali do kasno i vraćali timove na pravo pitanje. Žiriju, za ozbiljne ocene i još ozbiljnija pitanja. Milovanu Dekiću, čija je knjiga „Stvaraj“ bila okvir celog vikenda. I svim timovima koji su došli da stvaraju.</p>
 
     <h3 class="grupa-n">Mentori</h3>
     <!-- 29. 10.: lista po internom planu (tab Mentori i žiri), 31. 10. (Vuk): redosled izmešan tako da ljudi iz iste firme i iste oblasti (proizvod, tehnika, biznis) ne stoje jedni pored drugih, ni u redu od 7 ni od 4. Fotografije iz Vukovog Downloads foldera.
@@ -1225,12 +1116,11 @@ section.pravila-sek[id]{scroll-margin-top:96px}
     <ul class="mozaik-ljudi mentori-lista" aria-label="Mentori: Lovable">
       <li class="osoba"><div class="oblik o-crna"><img src="ljudi-lazar-jovanovic.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"></div><b>Lazar Jovanović</b><span translate="no">GTM Engineer, Lovable</span><span class="fokus">Praktična Lovable radionica, uključuje se online</span></li>
     </ul>
-    <p class="napomena lista-napomena">Lista se dopunjuje.</p>
-
+    
     <div class="ziri">
       <div class="ziri-tekst">
         <h3>Žiri</h3>
-        <p>Ocenjuje finalni pitch u nedelju.</p>
+        <p>Ocenio je finalne pitcheve u nedelju.</p>
       </div>
       <ul class="mozaik-ljudi ziri-lista" aria-label="Žiri">
         <li class="osoba"><div class="oblik o-crna"><img src="ljudi-zorana-brankovic.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"></div><b>Zorana Branković</b><span>COO/CTO, Banca Intesa</span><span class="fokus">Biznis, digitalni proizvodi</span></li>
@@ -1239,26 +1129,12 @@ section.pravila-sek[id]{scroll-margin-top:96px}
         <li class="osoba"><div class="oblik o-crna"><img src="ljudi-igor-ilic.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"></div><b>Igor Ilić</b><span>Founder, ex‑Microsoft i Goodnotes</span><span class="fokus">Tehnologija, AI, proizvod</span></li>
         <li class="osoba"><div class="oblik o-crna"><img src="ljudi-marko-carevic.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"></div><b>Marko Carević</b><span>CEO, Ananas</span><span class="fokus">E-commerce, rast biznisa</span></li>
         <li class="osoba"><div class="oblik o-crna"><img src="ljudi-bojan-jovic.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"></div><b>Bojan Jović</b><span>VP Service Operations, Clarivate</span><span class="fokus">Operacije, skaliranje, investicije</span></li>
+        <!-- 28. 11.: Predrag Nikolić (Peđa, CDT) sedmi član žirija; fotografija od Svetislava 30. 11. -->
+        <li class="osoba"><div class="oblik o-siva"><img src="ljudi-predrag-nikolic.jpg" alt="" width="360" height="360" loading="lazy" decoding="async"></div><b>Predrag Nikolić</b><span><span translate="no">CDT Hub</span>, Privredna komora Srbije</span></li>
       </ul>
     </div>
   </div></div>
 </section>
-
-<!-- 6. ŠTA ŽIRI GLEDA (crna, SEE UP mozaik). Kriterijumi i težine isti kao u stvaraj-podaci.js (29. 11.): problem 30, MVP 20, biznis 20, tim 15, pitch 15. -->
-<section class="sek" id="kriterijumi" aria-labelledby="ishod-n">
-  <div class="wrap">
-    <h2 id="ishod-n">Šta žiri gleda.</h2>
-    <p class="podnaslov">Najviše se boduje razumevanje problema, a ne tehnička složenost.</p>
-    <ul class="ishod mozaik">
-      <li class="t-sunce siroko"><h3>Problem i dokaz, 30 poena</h3><p>Da li je stvaran, čiji je i kako to znate?</p></li>
-      <li class="t-pink"><h3>MVP, 20 poena</h3><p>Šta ste napravili i koliko fali da neko može da ga koristi?</p></li>
-      <li class="t-violet"><h3>Biznis i prvi kupci, 20 poena</h3><p>Ko plaća i kako dolazite do prvih kupaca?</p></li>
-      <li class="t-bela siroko"><h3>Tim, 15 poena</h3><p>Da li ste pravi ljudi za ovaj problem i kako ste odradili vikend?</p></li>
-      <li class="t-crimson siroko"><h3>Pitch, 15 poena</h3><p>Jasna priča, u vremenu, dobri odgovori na pitanja.</p></li>
-    </ul>
-  </div>
-</section>
-
 
 <!-- 9. KO ORGANIZUJE (uska traka) -->
 <section class="traka-sek" id="organizatori" aria-labelledby="org-n">
@@ -1281,64 +1157,6 @@ section.pravila-sek[id]{scroll-margin-top:96px}
   </div>
 </section>
 
-<!-- 10. PITANJA (bela) -->
-<section class="sek svetlo-sek" id="pitanja" aria-labelledby="pitanja-n">
-  <div class="wrap pitanja">
-    <div class="glava">
-      <h2 id="pitanja-n">Pitanja pre prijave.</h2>
-      <p class="podnaslov">Ako tvoje nije ovde, piši na <a href="mailto:emilija@seeup.net">emilija@seeup.net</a>.</p>
-    </div>
-    <!-- FAQ po istraživanju (17 stranih i 38 domaćih stranica hakatona, 27. 10.). Još bez odgovora: smeštaj i prevoz za ljude iz drugih gradova, hrana, jezik pitcha, vlasništvo nad projektom, potvrda o učešću, tačna granica godina [TBD]. -->
-    <div class="faq">
-      <details><summary>Ne programiram. Ima li smisla da se prijavim?</summary><p>Ima. Žiri najviše boduje razumevanje problema, ne kod. Prvu verziju praviš uz AI alate kao što je <span translate="no">Lovable</span>, a mentori pomažu kad zapne.</p></details>
-      <details><summary>Nemam tim. Mogu li da dođem sam?</summary><p>Možeš. Radiš sam ili u timu od dva do tri člana, a pojedinci se ocenjuju isto kao timovi i imaju isto pravo na pitch.</p></details>
-      <details><summary>Koja je tema?</summary><p>Nema zadate teme. Kreni od problema koji ti je blizak: sa posla, fakulteta, iz porodičnog biznisa ili iz okruženja. Žiri najviše gleda koliko je problem stvaran i da li si ga proverio sa ljudima koji ga imaju.</p></details>
-      <details><summary>Nemam ideju. Šta onda?</summary><p>Ne treba ti ideja, treba ti problem. Kreni od nečega što znaš sa posla, fakulteta ili iz nečije firme. Ako ga nemaš, posle uvodnog predavanja Milovana Dekića znaćeš gde da ga tražiš.</p></details>
-      <details><summary>Ko može da se prijavi?</summary><p>Svi do 30 godina iz cele Srbije: studenti, zaposleni, frilenseri i oni koji tek hoće svoj posao.</p></details>
-      <details><summary>Koliko ima mesta?</summary><p>Do 45 učesnika, u najviše 15 timova. Prijave gledamo kako stižu, pa ne čekaj poslednji dan. Odgovor stiže najkasnije do 23.&nbsp;novembra.</p></details>
-      <details><summary>Moram li da budem tu oba dana?</summary><p>Da, jer su pitch i proglašenje u nedelju. Subota traje od 09:00 do 23:00, nedelja od 09:00 do oko 20:00.</p></details>
-      <details><summary>Ostaje li se preko noći? Ko obezbeđuje smeštaj?</summary><p>Na hakatonu se ne ostaje preko noći: u subotu se radi do 23:00, a nastavlja se u nedelju u 09:00. Smeštaj ne organizujemo, pa ako dolaziš iz drugog grada, za noć između subote i nedelje snalaziš se sam.</p></details>
-      <details><summary>Mogu li da dođem sa projektom koji već radim?</summary><p>Problem i ideju slobodno ponesi. Postojeće biblioteke, AI alati i servisi su dozvoljeni, ali MVP koji se takmiči pravi se tokom vikenda.</p></details>
-      <details><summary>Šta ako ne pobedimo?</summary><p>Novac dobijaju prva dva tima, a prva tri imaju mogućnost nastavka u okviru SEE UP-a. Svaki tim odlazi sa prvom verzijom proizvoda, pitch deckom i knjigom „Stvaraj“ Milovana Dekića, u izdanju izdavačke kuće Finesa. Pored toga, dva dana radiš sa mentorima koji su gradili proizvode i vode firme, i ti kontakti ostaju i posle vikenda.</p></details>
-      <details><summary>Šta da ponesem?</summary><p>Laptop i punjač. Ako već znaš problem, ponesi i kontakte ljudi koji ga imaju.</p></details>
-      <details><summary>Šta ako se prijavim, a ne mogu da dođem?</summary><p>Javi što pre na <a href="mailto:emilija@seeup.net">emilija@seeup.net</a>. Tvoje mesto ide sledećem sa liste čekanja.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- 11. PRIJAVA (crna) -->
-<section class="sek" id="prijava" aria-labelledby="prijava-n">
-  <div class="wrap prijava">
-    <div>
-      <h2 id="prijava-n">Prijava je otvorena do 19.&nbsp;novembra.</h2>
-      <!-- Posle roka JS menja h2 u „Prijave su zatvorene.“ i sklanja uvod, napomenu i odbrojavanje. -->
-      <p class="uvod-p" id="prijava-uvod">Prijavljuješ se preko Google forme. Najviše vremena vredi potrošiti na opis problema koji poznaješ. Prijave gledamo kako stižu, a odgovor stiže najkasnije do 23.&nbsp;novembra.</p>
-    </div>
-
-    <div>
-      <!-- Prijava ide preko Google forme (odluka organizatora). Link se upisuje u PRIJAVA_URL u skripti na dnu. -->
-      <div class="forma-list prijava-karta" id="prijava-karta">
-        <div class="odbrojavanje" id="odbrojavanje">
-          <p class="natpis" id="odbroj-natpis">Do zatvaranja prijava</p>
-          <div class="odbroj" id="odbroj" role="timer" aria-label="Vreme do zatvaranja prijava" aria-live="off">
-            <div><b data-d>—</b><span data-dj>dana</span></div>
-            <div><b data-h>—</b><span data-hj>sati</span></div>
-            <div><b data-m>—</b><span data-mj>minuta</span></div>
-          </div>
-          <p class="sr">Prijave se zatvaraju u četvrtak, 19. novembra 2026, u 23:59.</p>
-          <p class="odbroj-ispod" aria-hidden="true">Četvrtak, 19.&nbsp;novembar 2026, u 23:59.</p>
-        </div>
-        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeJHuK0W-dVXvdlJs41MTaJoDzutCkgzYhG4v6c6nOO2VT-OQ/viewform" target="_blank" rel="noopener" data-prijava data-umami-event="prijava-klik">Otvori prijavu</a>
-        <p class="karta-napomena">Prijava je na Google formi i otvara se u novom prozoru. Ako nešto ne radi, piši na <a href="mailto:emilija@seeup.net">emilija@seeup.net</a>.</p>
-      </div>
-      <div class="forma-list zatvoreno" id="zatvoreno" hidden>
-        <h3 id="zatvoreno-n">Prijave su zatvorene.</h3>
-        <p>Rok je bio 19.&nbsp;novembar u 23:59. Odgovor stiže najkasnije do 23.&nbsp;novembra. Pitanja: <a href="mailto:emilija@seeup.net">emilija@seeup.net</a>.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer class="podnozje" id="podnozje">
@@ -1346,7 +1164,7 @@ section.pravila-sek[id]{scroll-margin-top:96px}
     <div class="pod-red">
       <div class="lockup">
         <div class="lock-red"><a class="lock-a" href="https://seeup.net" target="_blank" rel="noopener" aria-label="SEE UP, seeup.net, otvara se u novom prozoru"><svg viewBox="0 0 200 43" aria-hidden="true"><use href="#seeup"/></svg></a><span aria-hidden="true">×</span><a class="lock-a" href="https://project011-bg.vercel.app" target="_blank" rel="noopener" aria-label="Project 011, otvara se u novom prozoru"><svg class="p011" viewBox="0 0 149.47 43" aria-hidden="true"><use href="#p011-mali"/></svg></a></div>
-        <p><b translate="no">SEE UP Build Session&nbsp;#01 · STVARAJ</b> · Prvo izdanje.</p>
+        <p><b translate="no">SEE UP Build Session&nbsp;#01 · STVARAJ</b> · Prvo izdanje. Vidimo se na sledećem.</p>
       </div>
       <div><p class="naslov">Kada</p><p>Subota 28. i nedelja 29.&nbsp;novembar 2026.</p></div>
       <div><p class="naslov">Gde</p><p>CDT Hub, Kneza Miloša 12, Beograd, 6.&nbsp;sprat.</p></div>
@@ -1403,16 +1221,9 @@ section.pravila-sek[id]{scroll-margin-top:96px}
   </div>
 </div>
 
-<div class="traka skriveno" id="traka">
-  <p id="traka-tekst">Prijave do <b>19.&nbsp;novembra</b></p>
-  <a class="btn" href="#prijava" data-prijava data-umami-event="prijava-klik">Prijavi se</a>
-</div>
-
 <script>
 (function(){
-  var KRAJ=new Date('2026-11-19T23:59:59+01:00').getTime();
   var $=function(id){return document.getElementById(id)};
-  function zatvoreno(){return Date.now()>=KRAJ}
 
   /* ---------- mobilni meni ---------- */
   var nav=$('nav'), dugme=$('meni-dugme'), meni=$('meni');
@@ -1435,73 +1246,9 @@ section.pravila-sek[id]{scroll-margin-top:96px}
   sklop();
   if(mqSir.addEventListener)mqSir.addEventListener('change',sklop);else mqSir.addListener(sklop);
 
-  /* ---------- odbrojavanje ---------- */
-  function jDan(n){return (n%10===1&&n%100!==11)?'dan':'dana'}
-  function jSat(n){var d=n%10,s=n%100;if(d===1&&s!==11)return 'sat';if(d>=2&&d<=4&&(s<12||s>14))return 'sata';return 'sati'}
-  function jMin(n){return (n%10===1&&n%100!==11)?'minut':'minuta'}
-  var box=$('odbroj'), trakaTekst=$('traka-tekst');
-  var q=function(s){return box.querySelector(s)};
-  function tik(){
-    var ms=KRAJ-Date.now();
-    if(ms<=0){zatvori();return false}
-    var d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4);
-    q('[data-d]').textContent=d; q('[data-dj]').textContent=jDan(d);
-    q('[data-h]').textContent=h; q('[data-hj]').textContent=jSat(h);
-    q('[data-m]').textContent=m; q('[data-mj]').textContent=jMin(m);
-    if(ms<864e5) trakaTekst.innerHTML='Prijave se zatvaraju <b>večeras u 23:59</b>';
-    return true;
-  }
-  function zatvori(){
-    // h2 bi posle roka bio netačan: postaje „Prijave su zatvorene.“, pa se ista rečenica ne ponavlja u odbrojavanju i kartici
-    $('prijava-n').textContent='Prijave su zatvorene.';
-    $('prijava-uvod').hidden=true; $('odbrojavanje').hidden=true;
-    $('prijava-karta').hidden=true; $('zatvoreno').hidden=false; $('zatvoreno-n').hidden=true;
-    gotovo=true; osvezi();
-  }
-
-  /* ---------- mobilna traka: skrivena u heroju (dok se ne prođe CTA), u prijavi i posle roka ---------- */
-  var traka=$('traka'), akcije=$('hero-akcije'), prijava=$('prijava');
-  var prosaoCta=false, uPrijavi=false, gotovo=false;
-  function osvezi(){traka.classList.toggle('skriveno',!(prosaoCta&&!uPrijavi&&!gotovo))}
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.target===akcije) prosaoCta=!e.isIntersecting&&e.boundingClientRect.top<0;
-        else uPrijavi=e.isIntersecting;
-      });
-      osvezi();
-    });
-    io.observe(akcije); io.observe(prijava);
-  } else { prosaoCta=true; osvezi(); }
-
-  if(tik()){var tikId=setInterval(function(){if(!tik())clearInterval(tikId)},3e4)}
-
   /* ---------- privatnost i kodeks: Escape zatvara prozor ---------- */
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&(location.hash==='#privatnost'||location.hash==='#kodeks'))location.hash='podnozje'});
 
-  /* ---------- izvor posete: UTM iz linka (pamti se za sesiju), ide u Google formu ---------- */
-  // [TBD] ID polja „Izvor“ iz Google forme, npr. 'entry.123456789' (forma → ⋮ → Get pre-filled link)
-  var IZVOR_POLJE='';
-  function izvor(){
-    var s='';
-    try{
-      var p=new URLSearchParams(location.search), v=[];
-      ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){var x=p.get(k);if(x)v.push(x.slice(0,60))});
-      if(v.length){s=v.join(' / ');sessionStorage.setItem('izvor',s)}
-      else s=sessionStorage.getItem('izvor')||'';
-      if(!s&&document.referrer&&document.referrer.indexOf(location.host)<0){s='ref: '+new URL(document.referrer).hostname;sessionStorage.setItem('izvor',s)}
-    }catch(e){}
-    return s||'direktno';
-  }
-  var IZVOR=izvor();
-
-  /* ---------- link ka prijavi: Google forma ---------- */
-  // Google forma (Vuk, 30. 10.). Za polje „Izvor“ treba dug link docs.google.com/forms/d/e/…/viewform umesto forms.gle, jer kratki link ne nosi parametre.
-  var PRIJAVA_URL='https://docs.google.com/forms/d/e/1FAIpQLSeJHuK0W-dVXvdlJs41MTaJoDzutCkgzYhG4v6c6nOO2VT-OQ/viewform';
-  if(PRIJAVA_URL&&!zatvoreno()){
-    var url=PRIJAVA_URL+(IZVOR_POLJE?(PRIJAVA_URL.indexOf('?')<0?'?':'&')+'usp=pp_url&'+IZVOR_POLJE+'='+encodeURIComponent(IZVOR):'');
-    Array.prototype.forEach.call(document.querySelectorAll('a[data-prijava]'),function(a){a.href=url;a.target='_blank';a.rel='noopener'});
-  }
 })();
 </script>
 </body>

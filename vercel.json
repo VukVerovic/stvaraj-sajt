@@ -5,33 +5,12 @@
       "source": "/",
       "destination": "/stvaraj",
       "permanent": false
-    },
-    {
-      "source": "/ucesnici",
-      "destination": "/stvaraj/ucesnici",
-      "permanent": false
     }
   ],
   "rewrites": [
     {
       "source": "/stvaraj",
       "destination": "/index.html"
-    },
-    {
-      "source": "/stvaraj/mentori",
-      "destination": "/mentori.html"
-    },
-    {
-      "source": "/stvaraj/ziri",
-      "destination": "/ziri.html"
-    },
-    {
-      "source": "/stvaraj/ucesnici",
-      "destination": "/ucesnici.html"
-    },
-    {
-      "source": "/stvaraj/rezultati",
-      "destination": "/rezultati.html"
     }
   ]
 }
